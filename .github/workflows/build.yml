@@ -1,0 +1,21 @@
+name: Build CosmicISO APK
+on:
+  workflow_dispatch:
+  push:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip project and build APK
+        run: |
+          unzip -q cosmiciso.zip
+          cd cosmiciso
+          chmod +x gradlew
+          ./gradlew assembleDebug
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: CosmicISO-debug
+          path: cosmiciso/app/build/outputs/apk/debug/*.apk
+          
