@@ -12,7 +12,7 @@ jobs:
           unzip -q cosmic.zip
           cd cosmiciso
           chmod +x gradlew
-          ./gradlew assembleDebug
+            ./gradlew assembleDebug --stacktrace --info
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
