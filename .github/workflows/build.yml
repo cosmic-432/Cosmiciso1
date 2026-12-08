@@ -9,7 +9,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Unzip project and build APK
         run: |
-          unzip -q cosmiciso.zip
+          unzip -q cosmic.zip
           cd cosmiciso
           chmod +x gradlew
           ./gradlew assembleDebug
